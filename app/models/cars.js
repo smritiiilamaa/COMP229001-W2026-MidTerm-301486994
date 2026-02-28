@@ -1,49 +1,13 @@
+// app/models/cars.js
 const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
 
-const CarSchema = new Schema(
-    {
-        make: {
-            type: String,
-            required: 'Make is required',
-            trim: true
-        },
-        model: {
-            type: String,
-            required: 'Model is required',
-            trim: true
-        },
-        year: {
-            type: Number,
-            required: 'Year is required'
-        },
-        kilometers: Number,
-        doors: Number,
-        seats: Number,
-        color: String,
-        price: Number,
-        created: {
-            type: Date,
-            default: Date.now,
-            immutable: true
-        },
-        updated: {
-            type: Date,
-            default: Date.now
-        }
-    },
-    {
-        collection: "cars"
-    }
-);
-
-// Ensure virtual fields are serialised.
-CarSchema.set('toJSON', {
-    virtuals: true,
-    versionKey: false,
-    transform: function (doc, ret) {
-        delete ret._id;
-    }
+const carSchema = new mongoose.Schema({
+    make: { type: String, required: true },
+    model: { type: String, required: true },
+    year: { type: Number, required: true },
+    price: { type: Number, required: true },
+    color: { type: String, required: true },
+    mileage: { type: Number, required: true }
 });
 
-module.exports = mongoose.model("Car", CarSchema);
+module.exports = mongoose.model('Car', carSchema);
